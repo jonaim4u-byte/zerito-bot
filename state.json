@@ -1,6 +1,7 @@
 {
  "errors": {
-  "riot": "401 https://euw1.api.riotgames.com/lol/league/v4/entries/by-puuid/cHDEDuumbjD1dshZP1lrgQFgk80jIJ4_CzyTeY68JSCLrYRVoseVms-e4f-o7z-RiDZawqRwcUfQ2g b'{\"status\":{\"message\":\"Unknown apikey\",\"status_code\":4"
+  "riot": "401 https://euw1.api.riotgames.com/lol/league/v4/entries/by-puuid/cHDEDuumbjD1dshZP1lrgQFgk80jIJ4_CzyTeY68JSCLrYRVoseVms-e4f-o7z-RiDZawqRwcUfQ2g b'{\"status\":{\"message\":\"Unknown apikey\",\"status_code\":4",
+  "youtube": "youtube rss 403"
  },
  "youtube": {
   "seen": [
@@ -90,7 +91,7 @@
  "twitch": {
   "live": true,
   "stream_id": "318630178916",
-  "off": 0,
+  "off": 1,
   "started": "2026-12-11T18:59:52Z",
   "game": "League of Legends"
  },
