@@ -7,7 +7,8 @@
    "4Z7URJkFeA0",
    "xlEonLcqcV4",
    "CjD3dALomsM",
-   "O19B9jqMg20"
+   "O19B9jqMg20",
+   "lfKgABZmx_A"
   ]
  },
  "riot": {
@@ -90,14 +91,15 @@
    "7717350000321203478",
    "7718522225183165718",
    "7718522321249635606",
-   "7718522315478240534"
+   "7718522315478240534",
+   "7718865514994437398"
   ]
  },
  "twitch": {
-  "live": false,
-  "stream_id": null,
+  "live": true,
+  "stream_id": "318654169059",
   "off": 0,
-  "started": "2026-12-11T18:59:52Z",
+  "started": "2026-12-13T20:04:10Z",
   "game": "League of Legends"
  },
  "clips": {
