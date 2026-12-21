@@ -1,7 +1,6 @@
 {
  "errors": {
-  "riot": "401 https://euw1.api.riotgames.com/lol/league/v4/entries/by-puuid/cHDEDuumbjD1dshZP1lrgQFgk80jIJ4_CzyTeY68JSCLrYRVoseVms-e4f-o7z-RiDZawqRwcUfQ2g b'{\"status\":{\"message\":\"Unknown apikey\",\"status_code\":4",
-  "tiktok": "all TikTok sources failed: tt_tikwm: 403 https://www.tikwm.com/api/user/posts?unique_id=zeritolol&count=10 b'<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta h | tt_embed: "
+  "riot": "401 https://euw1.api.riotgames.com/lol/league/v4/entries/by-puuid/cHDEDuumbjD1dshZP1lrgQFgk80jIJ4_CzyTeY68JSCLrYRVoseVms-e4f-o7z-RiDZawqRwcUfQ2g b'{\"status\":{\"message\":\"Unknown apikey\",\"status_code\":4"
  },
  "youtube": {
   "seen": [
@@ -108,7 +107,8 @@
    "7720717432586784022",
    "7720717500807187734",
    "7720718127549451542",
-   "7720718141424389398"
+   "7720718141424389398",
+   "7721424519549685014"
   ]
  },
  "twitch": {
