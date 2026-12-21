@@ -1,6 +1,7 @@
 {
  "errors": {
-  "riot": "401 https://euw1.api.riotgames.com/lol/league/v4/entries/by-puuid/cHDEDuumbjD1dshZP1lrgQFgk80jIJ4_CzyTeY68JSCLrYRVoseVms-e4f-o7z-RiDZawqRwcUfQ2g b'{\"status\":{\"message\":\"Unknown apikey\",\"status_code\":4"
+  "riot": "401 https://euw1.api.riotgames.com/lol/league/v4/entries/by-puuid/cHDEDuumbjD1dshZP1lrgQFgk80jIJ4_CzyTeY68JSCLrYRVoseVms-e4f-o7z-RiDZawqRwcUfQ2g b'{\"status\":{\"message\":\"Unknown apikey\",\"status_code\":4",
+  "tiktok": "all TikTok sources failed: tt_tikwm: 403 https://www.tikwm.com/api/user/posts?unique_id=zeritolol&count=10 b'<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta h | tt_embed: "
  },
  "youtube": {
   "seen": [
@@ -111,10 +112,10 @@
   ]
  },
  "twitch": {
-  "live": false,
-  "stream_id": null,
+  "live": true,
+  "stream_id": "318726258787",
   "off": 0,
-  "started": "2026-12-17T18:57:24Z",
+  "started": "2026-12-21T17:38:02Z",
   "game": "League of Legends"
  },
  "clips": {
