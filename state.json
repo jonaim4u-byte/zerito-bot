@@ -1,7 +1,6 @@
 {
  "errors": {
-  "riot": "401 https://euw1.api.riotgames.com/lol/league/v4/entries/by-puuid/cHDEDuumbjD1dshZP1lrgQFgk80jIJ4_CzyTeY68JSCLrYRVoseVms-e4f-o7z-RiDZawqRwcUfQ2g b'{\"status\":{\"message\":\"Unknown apikey\",\"status_code\":4",
-  "youtube": "HTTP failed https://www.youtube.com/feeds/videos.xml?channel_id=UC_GSswbuoxJnMLBfr8WCW-g: HTTP Error 503: Service Unavailable"
+  "riot": "401 https://euw1.api.riotgames.com/lol/league/v4/entries/by-puuid/cHDEDuumbjD1dshZP1lrgQFgk80jIJ4_CzyTeY68JSCLrYRVoseVms-e4f-o7z-RiDZawqRwcUfQ2g b'{\"status\":{\"message\":\"Unknown apikey\",\"status_code\":4"
  },
  "youtube": {
   "seen": [
@@ -11,8 +10,57 @@
    "O19B9jqMg20",
    "lfKgABZmx_A",
    "7cuQokIu9H0",
-   "o9AhZcAJX4A"
-  ]
+   "o9AhZcAJX4A",
+   "lzvlB1kTJl8",
+   "9K8kLUrUM0I",
+   "JZSphTJIblI",
+   "5KME5pDQOU4",
+   "1Ro0Rk57aR8",
+   "b10OJR6Au1Y",
+   "uEamjt592BY",
+   "xC_I1izJymQ",
+   "FiNPd9Rq3zQ",
+   "jMQ3RYzqeA8",
+   "b-LDYSgYL9c",
+   "ui_sD3nvdtM",
+   "cvPKATZBieo",
+   "FUevOaNJR-c",
+   "i4y5VPY1LL8",
+   "ewNL0heMiIA",
+   "ysYv-c1HHIk",
+   "BS8C7AK5Pnc",
+   "pTmr7D51Wbc",
+   "vsp_wfDmDJw",
+   "NBsr4kjK_vk",
+   "SKGHiQteEzE",
+   "2eIgN-PkgUs",
+   "oDYHe0AisXQ",
+   "mkHE44xTTXI",
+   "IBhprrC93QU",
+   "HO7WGMfzf1w",
+   "Xs7XzV3KKQo",
+   "5GSzk985mSo",
+   "15xyIdXRhIk",
+   "1gLDZfeNMPo",
+   "QX78C4PqIoM",
+   "VLi-l3ki6Tg",
+   "AF2dQHMUl68",
+   "UsHCOXuVxng",
+   "U2aUo-fF5Yo",
+   "gHlrMkn4HcI",
+   "4Ekks2OCghw",
+   "-zlcevTe9uI",
+   "CPVwf0DD4dA",
+   "noqmb93KJ4Q",
+   "ERvKzgBHzmg",
+   "HynPrK5rKuI",
+   "Slc7uW1UFYc",
+   "bez2q1Lxa_4",
+   "CYDOylinF7s",
+   "e2OUTHBi8g4",
+   "fKMT4-zF0OQ"
+  ],
+  "channel": "UCsZu8kRQX1v7YfkGvS7gaQw"
  },
  "riot": {
   "seen": [
