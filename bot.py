@@ -227,7 +227,7 @@ def yt_channel_id(state):
 
 
 def is_short(vid):
-    code, _ = http(f"https://www.youtube.com/shorts/{vid}", follow=False, retries=2)
+    code, _ = http(f"https://www.youtube.com/shorts/{vid}", headers=YT_WEB, follow=False, retries=2)  # cookie: no consent redirect
     return code == 200
 
 
@@ -240,26 +240,86 @@ def parse_yt_feed(xml_bytes):
     return out
 
 
+YT_WEB = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0 Safari/537.36",
+          "Accept-Language": "es", "Cookie": "SOCS=CAI"}
+
+
+def yt_tab(cid, tab, limit=15):
+    """Newest first, read from the public channel page. tab: 'shorts' or 'videos'. A channel without that tab gives []."""
+    code, body = http(f"https://www.youtube.com/channel/{cid}/{tab}", headers=YT_WEB)
+    m = re.search(r"ytInitialData\s*=\s*(\{.*?\});</script>", body.decode("utf-8", "replace"), re.S)
+    if code != 200 or not m:
+        raise RuntimeError(f"youtube page {tab} {code}")
+    out, short = [], tab == "shorts"
+
+    def add(vid, title):
+        if vid and title and vid not in [o["id"] for o in out]:
+            out.append({"id": vid, "title": title, "short": short})
+
+    def walk(o):
+        if isinstance(o, list):
+            for v in o: walk(v)
+        elif isinstance(o, dict):
+            s, l, r = o.get("shortsLockupViewModel"), o.get("lockupViewModel"), o.get("videoRenderer")
+            if s and short:
+                add((s.get("entityId") or "").replace("shorts-shelf-item-", ""),
+                    ((s.get("overlayMetadata") or {}).get("primaryText") or {}).get("content"))
+            elif l and not short and l.get("contentType") == "LOCKUP_CONTENT_TYPE_VIDEO":
+                add(l.get("contentId"), (((l.get("metadata") or {}).get("lockupMetadataViewModel") or {}).get("title") or {}).get("content"))
+            elif r and not short:
+                add(r.get("videoId"), "".join(x.get("text", "") for x in (r.get("title") or {}).get("runs", [])))
+            else:
+                for v in o.values(): walk(v)
+
+    data = json.loads(m.group(1))
+    tabs = ((data.get("contents") or {}).get("twoColumnBrowseResultsRenderer") or {}).get("tabs", [])
+    for x in tabs:  # only the tab that was asked for (YouTube falls back to another one when it does not exist)
+        x = x.get("tabRenderer") or {}
+        url = (((x.get("endpoint") or {}).get("commandMetadata") or {}).get("webCommandMetadata") or {}).get("url", "")
+        if x.get("selected") and url.endswith("/" + tab):
+            walk(x.get("content"))
+    return out[:limit]
+
+
+def yt_entries(cid):
+    """Oldest first. The RSS feed fails often (503), so the channel page is the backup."""
+    try:
+        code, body = http(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}", retries=2)
+        if code == 200:
+            return list(reversed(parse_yt_feed(body)))
+        print(f"youtube rss {code}, using channel page")
+    except Exception as e:
+        print(f"youtube rss failed ({e}), using channel page")
+    vids, shorts = yt_tab(cid, "videos"), yt_tab(cid, "shorts")
+    if not vids and not shorts:
+        raise RuntimeError("youtube: rss and channel page gave no videos")
+    return list(reversed(vids)) + list(reversed(shorts))
+
+
 def youtube(state):
     cid = yt_channel_id(state)
-    code, body = http(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}")
-    if code != 200:
-        raise RuntimeError(f"youtube rss {code}")
+    entries = yt_entries(cid)
     st = state.setdefault("youtube", {"seen": None})
-    entries = parse_yt_feed(body)
-    if st["seen"] is None:  # first run: seed silently, never flood the channel
-        st["seen"] = [e["id"] for e in entries]; return
-    for e in reversed(entries):
+    if st.get("seen") is None or st.get("channel") != cid:  # first run on this channel: never flood Discord
+        newest = [e["id"] for e in entries if e.get("short", True)][-1:] if CFG.get("yt_announce_latest") else []
+        st["seen"] = (st.get("seen") or []) + [e["id"] for e in entries if e["id"] not in newest]
+        for tab in ("shorts", "videos"):  # older ones too, so deleting a video never makes an old one look new
+            try: st["seen"] += [e["id"] for e in yt_tab(cid, tab, 60) if e["id"] not in st["seen"] + newest]
+            except Exception as e: print(f"youtube seed {tab}: {e}")
+        st["channel"] = cid
+    for e in entries:
         if e["id"] in st["seen"]:
             continue
-        short = is_short(e["id"])
+        short = e["short"] if "short" in e else is_short(e["id"])
         url = f"https://www.youtube.com/{'shorts/' if short else 'watch?v='}{e['id']}"
         embed = brand({"title": e["title"], "url": url,
                        "description": "Nuevo Short en el canal" if short else "Nuevo vídeo en el canal",
                        "image": {"url": f"https://i.ytimg.com/vi/{e['id']}/hqdefault.jpg"},
                        "author": {"name": "Zerito_Lol · YouTube"}}, PINK if short else PURPLE)
-        webhook("WEBHOOK_YT_SHORTS" if short else "WEBHOOK_YT_VIDEOS", embed=embed)
-        st["seen"].append(e["id"])
+        hook = "WEBHOOK_YT_SHORTS" if short or not os.environ.get("WEBHOOK_YT_VIDEOS", "").strip() else "WEBHOOK_YT_VIDEOS"
+        if webhook(hook, embed=embed):  # without a webhook it stays pending instead of being lost
+            st["seen"].append(e["id"])
+            print(f"youtube: {'short' if short else 'video'} {e['id']} -> {hook}")
     st["seen"] = st["seen"][-200:]
 
 
@@ -568,6 +628,7 @@ def load_secrets():
 
 def main():
     load_secrets()
+    print("webhooks:", sorted(k for k in os.environ if k.startswith("WEBHOOK_") and os.environ[k].strip()))
     state = json.load(open(STATE_PATH)) if os.path.exists(STATE_PATH) else {}
     only = set(sys.argv[1:])
     for name, fn in (("twitch", twitch), ("clips", twitch_clips), ("youtube", youtube), ("tiktok", tiktok), ("riot", riot)):
