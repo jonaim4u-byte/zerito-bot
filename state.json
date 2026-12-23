@@ -170,7 +170,7 @@
  "twitch": {
   "live": true,
   "stream_id": "318737607907",
-  "off": 0,
+  "off": 1,
   "started": "2026-12-22T19:08:43Z",
   "game": "League of Legends"
  },
@@ -238,7 +238,14 @@
    "PrettyExcitedJamStrawBeary-ymt_NapQ0umxRMBz",
    "ShinyYummyPeanutRuleFive-MlveifC3Llotm8X4",
    "SavoryStupidReubenWholeWheat-1ffG8t7CzbTytHI3",
-   "TolerantShakingHorseradishPJSalt-VTW28ZNO20ikMaQv"
+   "TolerantShakingHorseradishPJSalt-VTW28ZNO20ikMaQv",
+   "CrackyObliviousShieldRuleFive-0Wuj-6j1QcyBbTzy",
+   "SavageBadPeachBrokeBack-2cOm9DcGqXE7CTfA",
+   "EndearingMistyBarracudaPartyTime-lpKvNvwqzyw_wGKq",
+   "PiliableFunKoalaRuleFive-M-uDdeFQwPKKiIJ1",
+   "BadHomelyRadicchioOMGScoots-89QObqrPSdjScL78",
+   "LazyAmazingFishTF2John-z1zS6_24SV-BLEAj",
+   "HonestHonorableCardPeanutButterJellyTime-_I72Exkzv5LcuiAK"
   ],
   "uid": "441102710",
   "games": {
