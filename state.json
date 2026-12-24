@@ -176,7 +176,7 @@
  "twitch": {
   "live": true,
   "stream_id": "318747485539",
-  "off": 0,
+  "off": 1,
   "started": "2026-12-23T18:06:12Z",
   "game": "League of Legends"
  },
@@ -255,7 +255,12 @@
    "AffluentPerfectCrabLitFam-AkbRiVlxXQBWYlly",
    "SavageSmilingBottleNononoCat-a8w7ZNfkkMorKeIq",
    "MiniaturePuzzledEndiveTheTarFu-AIIj7NbiBePjUd5a",
-   "SoftEntertainingPeachKAPOW-vO9s_gfRE0UVdZl-"
+   "SoftEntertainingPeachKAPOW-vO9s_gfRE0UVdZl-",
+   "ClearBoldCrabCharlieBitMe-8Q1fRDwR2r47ehIR",
+   "KawaiiThankfulClipsdadWow-3NFqH0RR8CHlHBQ_",
+   "TsundereSeductiveGerbilANELE-MWEQ9tPfyRq70AEr",
+   "MistyHonorableDugongDansGame-BVqjavgEA8QpR_qK",
+   "HeartlessOptimisticSnakeSmoocherZ-nPs6v9DtKKWnGFUz"
   ],
   "uid": "441102710",
   "games": {
