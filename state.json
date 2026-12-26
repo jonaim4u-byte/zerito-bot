@@ -187,9 +187,9 @@
   ]
  },
  "twitch": {
-  "live": true,
-  "stream_id": "318713816546",
-  "off": 1,
+  "live": false,
+  "stream_id": null,
+  "off": 0,
   "started": "2026-12-25T21:40:21Z",
   "game": "League of Legends"
  },
